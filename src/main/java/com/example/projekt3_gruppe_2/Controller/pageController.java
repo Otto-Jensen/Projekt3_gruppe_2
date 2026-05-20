@@ -92,8 +92,8 @@ public class pageController {
     }
 
 
-    @GetMapping("/customerInfo/{id}")
-    public String customerInfo(@PathVariable int id, Model model){
+    @GetMapping("/costumerInfo/{id}")
+    public String costomerInfo(@PathVariable int id, Model model){
 
         Car car = carRepo.getCarbyId(id);
         model.addAttribute("car", car);
@@ -103,6 +103,40 @@ public class pageController {
         return "costumerInfo";
     }
 
+
+    @PostMapping("/costumerInfo/{id}")
+    public String saveCostumer (@PathVariable int id, @RequestParam String name,
+                           @RequestParam int phoneNumber,
+                           @RequestParam String email,
+                            @RequestParam String startDate,
+                            @RequestParam String endDate,
+                            @RequestParam int price,
+                            @RequestParam String location){
+
+        Costumer costumer = new Costumer();
+        costumer.setName(name);
+        costumer.setPhoneNumber(phoneNumber);
+        costumer.setEmail(email);
+        costumerRepo.saveCostumer(costumer);
+
+        int costumerId=costumerRepo.getLastInstertedId();
+
+        rentalAgreement rental = new rentalAgreement();
+        rental.setStartDato(java.sql.Date.valueOf(startDate));
+        rental.setEndDate(java.sql.Date.valueOf(endDate));
+        rental.setPrice(price);
+        rental.setLocation(Location.valueOf(location));
+        rental.setCostumerId(costumerId);
+        rentalRepo.saveRental(rental);
+
+        int rentalId=rentalRepo.getLastInstertedId();
+
+        Car car = carRepo.getCarbyId(id);
+        car.setRentalAgreementId(rentalId);
+        car.setStatus(Status.RENTED);
+        carRepo.editCar(car);
+        return "redirect:/";
+    }
 
 
 

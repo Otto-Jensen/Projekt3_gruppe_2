@@ -49,17 +49,32 @@
 
     <h3 th:text="${car.brand} + ' ' + ${car.model}"></h3>
 
-    <form>
+    <form th:action="@{/costumerInfo/{id}(id=${car.id})}" method="post">
 
         <label>Navn</label>
-        <input type="text" name="name">
+        <input type="text" name="name" required>
 
         <label>Telefonnummer</label>
-        <input type="number" name="phoneNumber">
+        <input type="number" name="phoneNumber" required>
 
         <label>Email</label>
-        <input type="email" name="email">
+        <input type="email" name="email" required>
 
+        <label>Start Dato</label>
+        <input type="date" name="startDate" required>
+
+        <label>Slut Dato</label>
+        <input type="date" name="endDate" required>
+
+        <label>Pris</label>
+        <input type="number" name="price" required>
+
+        <label>Afhentningssted</label>
+        <select name="location">
+            <option value="ADRESS1">Dirchsvej 50</option>
+            <option value="ADRESS2">Marken 3</option>
+            <option value="ADRESS3">Sidemarken 4</option>
+        </select>
         <button type="submit">
             Gem kunde
         </button>

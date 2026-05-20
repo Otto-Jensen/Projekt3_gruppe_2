@@ -102,10 +102,10 @@
         <h3>Skift status</h3>
         <form th:action="@{/car/status/{id}(id=${car.id})}" method="post">
             <select name="status">
-                <option value="AVAILABLE">Ledig</option>
-                <option value="RENTED">Udlejet</option>
-                <option value="UNDER_REPAIR">Under reparation</option>
-                <option value="SOLD">Solgt</option>
+                <option value="AVAILABLE" th:selected="${car.status.name()=='AVAILABLE'}">Ledig</option>
+                <option value="RENTED" th:selected="${car.status.name()=='RENTED'}">Udlejet</option>
+                <option value="UNDER_REPAIR" th:selected="${car.status.name()=='UNDER_REPAIR'}">Under reparation</option>
+                <option value="SOLD" th:selected="${car.status.name()=='SOLD'}">Solgt</option>
             </select>
             <button type="submit" class="btn btn-blue">Gem status</button>
         </form>
@@ -138,7 +138,7 @@
     <div style="margin-top: 20px;">
 
 
-        <a th:if="${rental == null}" th:href="@{/customerInfo/{id}(id=${car.id})}">
+        <a th:if="${rental == null}" th:href="@{/costumerInfo/{id}(id=${car.id})}">
             <button class="btn btn-green">Opret lejeaftale</button>
         </a>
 
@@ -147,7 +147,11 @@
             <button class="btn btn-orange">Tilføj skaderapport</button>
         </a>
 
-        <a th:href="@{/}">
+        <a  th:if="${rental == null}" th:href="@{/}">
+            <button class="btn btn-blue">Tilbage</button>
+        </a>
+
+        <a th:if="${rental!=null}" th:href="@{/unavailableCarsDash}">
             <button class="btn btn-blue">Tilbage</button>
         </a>
 
