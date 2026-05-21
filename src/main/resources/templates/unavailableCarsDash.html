@@ -57,7 +57,11 @@
         .car-container {
             display: flex;
             gap: 40px;
-            padding: 50px;
+            flex-wrap: wrap;
+            background-color: #d3d3d3;
+            padding: 20px;
+            border: 2px solid #b0b0b0;
+            margin: 0 50px 40px 50px;
         }
 
         .car-card {
@@ -99,6 +103,8 @@
 
 </div>
 
+<h2 style="padding-left: 50px;">Biler under leje:</h2>
+
 <div class="car-container">
 
     <div class="car-card" th:each="car : ${carList}">
@@ -113,9 +119,27 @@
             <button class="rent-btn">Lej</button>
         </a>
 
+    </div>
+
+</div>
+<h2 style="padding-left: 50px;">Biler til eftersyn:</h2>
+
+<div class="car-container">
+
+    <div class="car-card" th:each="car : ${carList}">
+
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000&auto=format&fit=crop" alt="Bil">
+
+        <p th:text="'Brand: ' + ${car.brand}">Brand</p>
+        <p th:text="'Model: ' + ${car.model}">Model</p>
+        <p th:text="'Farve: ' + ${car.color}">Farve</p>
+
+        <a th:href="@{/car/{id}(id=${car.id})}">
+            <button class="rent-btn">Vis</button>
+        </a>
 
     </div>
-</div>
 
+</div>
 </body>
 </html>

@@ -14,7 +14,10 @@
 
 .car-container {
     display: flex;
-    flex-wrap: wrap;
     gap: 40px;
-    padding: 50px;
+    flex-wrap: wrap;
+    background-color: #d3d3d3;
+    padding: 20px;
+    border: 2px solid #b0b0b0;
+    margin-bottom: 40px;
 }
