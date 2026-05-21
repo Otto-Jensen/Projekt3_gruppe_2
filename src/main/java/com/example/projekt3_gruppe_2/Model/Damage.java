@@ -14,6 +14,9 @@ public class Damage {
 
     }
 
+    public Damage(){
+    }
+
     public int getId() {
         return id;
     }
