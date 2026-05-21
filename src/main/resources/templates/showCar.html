@@ -80,10 +80,6 @@
 
 
     <div th:switch="${car.brand}">
-        <img th:case="'Toyota'" src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=1000&auto=format&fit=crop">
-        <img th:case="'Ford'"   src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1000&auto=format&fit=crop">
-        <img th:case="'BMW'"    src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?q=80&w=1000&auto=format&fit=crop">
-        <img th:case="'Volvo'"  src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop">
         <img th:case="*"        src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000&auto=format&fit=crop">
     </div>
 
