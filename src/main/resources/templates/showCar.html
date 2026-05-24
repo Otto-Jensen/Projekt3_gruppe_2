@@ -144,6 +144,10 @@
             <button class="btn btn-orange">Tilføj skaderapport</button>
         </a>
 
+        <a th:if="${damageReport != null}" th:href="@{/damageReport/{id}(id=${car.id})}">
+            <button class="btn btn-orange">Vis skaderapport</button>
+        </a>
+
         <a  th:if="${rental == null}" th:href="@{/}">
             <button class="btn btn-blue">Tilbage</button>
         </a>

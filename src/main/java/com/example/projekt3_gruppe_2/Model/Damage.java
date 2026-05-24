@@ -14,6 +14,11 @@ public class Damage {
 
     }
 
+    public Damage(String description, int price){
+        this.description=description;
+        this.price=price;
+    }
+
     public Damage(){
     }
 

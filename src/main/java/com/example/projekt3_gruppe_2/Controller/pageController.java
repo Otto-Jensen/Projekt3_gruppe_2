@@ -1,10 +1,7 @@
 package com.example.projekt3_gruppe_2.Controller;
 
 import com.example.projekt3_gruppe_2.Model.*;
-import com.example.projekt3_gruppe_2.Repository.carRepo;
-import com.example.projekt3_gruppe_2.Repository.costumerRepo;
-import com.example.projekt3_gruppe_2.Repository.damageReportRepo;
-import com.example.projekt3_gruppe_2.Repository.rentalAgreementRepo;
+import com.example.projekt3_gruppe_2.Repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,7 +10,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 
 @Controller
@@ -31,6 +33,9 @@ public class pageController {
     @Autowired
     damageReportRepo damageReportRepo;
 
+    @Autowired
+    damageRepo damageRepo;
+
 
     @GetMapping("/")
     public String availableCars(Model model) {
@@ -47,15 +52,18 @@ public class pageController {
 
     @GetMapping("/unavailableCarsDash")
     public String unavailableCars(Model model) {
-        ArrayList<Car>unAvailCars= new ArrayList<>();
+        ArrayList<Car>rentedCars= new ArrayList<>();
+        ArrayList<Car>underRepairCars= new ArrayList<>();
         for(Car car: carRepo.getAllCars()){
             if(car.getStatus()==Status.RENTED){
-                unAvailCars.add(car);
+                rentedCars.add(car);
             }else if(car.getStatus()==Status.UNDER_REPAIR){
-                unAvailCars.add(car);
+                underRepairCars.add(car);
             }
         }
-        model.addAttribute("carList", unAvailCars);
+        model.addAttribute("rentedCarList", rentedCars);
+        model.addAttribute("repairCarList",underRepairCars);
+
         return "unavailableCarsDash";
     }
 
@@ -78,6 +86,9 @@ public class pageController {
         if(car.getDamageReportId()!=null){
             damageReport dmgReport = damageReportRepo.getDamageReportbyId(car.getDamageReportId());
             model.addAttribute("damageReport",dmgReport);
+
+            ArrayList<Damage>damages = damageRepo.getDamagesByReportId(car.getDamageReportId());
+            model.addAttribute("damages",damages);
         }
 
         return "showCar";
@@ -138,8 +149,124 @@ public class pageController {
         return "redirect:/";
     }
 
+@GetMapping("/damageReport/{id}")
+    public String showDamageReportForm(@PathVariable int id, Model model){
+        Car car = carRepo.getCarbyId(id);
+        model.addAttribute("car",car);
+
+        if(car.getDamageReportId() !=null){
+            damageReport existing = damageReportRepo.getDamageReportbyId(car.getDamageReportId());
+            ArrayList<Damage> damage=damageRepo.getDamagesByReportId(car.getDamageReportId());
+
+            int total=damage.stream().mapToInt(Damage::getPrice).sum();
+            model.addAttribute("damage",damage);
+            model.addAttribute("inspectionDate", existing.getDate());
+            model.addAttribute("reportId", car.getDamageReportId());
+            model.addAttribute("total", total);
+        } else{
+            model.addAttribute("damage", List.of(new Damage()));
+            model.addAttribute("inspectionDate", "");
+            model.addAttribute("reportId", null);
+            model.addAttribute("total", 0);
+        }
+        return "damageReport";
+}
 
 
+@PostMapping("/damageReport/{id}/addDamage")
+    public String addDamage(@PathVariable int id,
+                            @RequestParam(required=false) String inspectionDate,
+                            @RequestParam (required=false) Integer reportId,
+                            @RequestParam (required=false)List<String> descriptions,
+                            @RequestParam (required=false)List<Integer>prices,
+                            Model model){
+       Car car = carRepo.getCarbyId(id);
+       model.addAttribute("car", car);
+       model.addAttribute("inspectionDate", inspectionDate!=null?inspectionDate:"");
+       model.addAttribute("reportId", reportId);
+
+       List<Damage>damage = new ArrayList<>();
+       if(descriptions!=null){
+           for(int i=0; i<descriptions.size();i++){
+               int price=(prices!=null && i<prices.size()) ? prices.get(i):0;
+               damage.add(new Damage(descriptions.get(i), price));
+           }
+       }
+       damage.add(new Damage());
+
+       int total=damage.stream().mapToInt(Damage::getPrice).sum();
+       model.addAttribute("damage", damage);
+       model.addAttribute("total", total);
+       return "damageReport";
+}
+
+@PostMapping("/damageReport/{id}/save")
+    public String saveDamageReport(@PathVariable int id,
+                                   @RequestParam(required=false) String inspectionDate,
+                                   @RequestParam (required=false) Integer reportId,
+                                   @RequestParam (required=false)List<String> descriptions,
+                                   @RequestParam (required=false)List<Integer>prices){
+        int total = 0;
+      if(prices!=null){
+          for(int price:prices){
+              total+=price;
+          }
+      }
+      if(reportId!=null){
+          damageReportRepo.updateTotalPrice(reportId, total);
+          damageRepo.deleteDamagesByReportId(reportId);
+          if(descriptions!=null){
+              for(int i=0; i<descriptions.size();i++){
+                  int price=(prices!=null && i<prices.size() ? prices.get(i): 0);
+                  damageRepo.saveDamage(new Damage(0,descriptions.get(i),price, reportId));
+              }
+          }
+      }else{
+          damageReport report = new damageReport();
+          report.setDate(java.sql.Date.valueOf(inspectionDate));
+          report.setTotalPrice(total);
+          damageReportRepo.saveDamageReport(report);
+          int newReportId = damageReportRepo.getLastInstertedId();
+          if(descriptions!=null){
+              for(int i=0; i<descriptions.size();i++){
+                  int price=(prices!=null && i<prices.size()) ? prices.get(i) : 0;
+                  damageRepo.saveDamage(new Damage(0,descriptions.get(i), price, newReportId));
+              }
+          }
+          Car car = carRepo.getCarbyId(id);
+          car.setDamageReportId(newReportId);
+          carRepo.editCar(car);
+      }
+      return "redirect:/car/" + id;
+}
+
+
+@GetMapping("/economy")
+    public String economy(Model model){
+        int totalRevenue = 0;
+        int rentalRevenue = 0;
+        int soldRevenue = 0;
+        int rentedCount = 0;
+    Map<String, Integer> monthlyRevenue = new LinkedHashMap<>();
+
+        for(Car car : carRepo.getAllCars()){
+            if(car.getStatus()==Status.RENTED && car.getRentalAgreementId()!=null){
+                rentalAgreement rental = rentalRepo.getRentalbyId(car.getRentalAgreementId());
+                rentalRevenue+=rental.getPrice();
+                rentedCount++;
+
+                String month = ((java.sql.Date) rental.getStartDato()).toLocalDate().format(DateTimeFormatter.ofPattern("yyyy-MM"));
+
+                monthlyRevenue.put(month, monthlyRevenue.getOrDefault(month,0) + rental.getPrice());
+            }
+        }
+
+        model.addAttribute("totalRevenue", totalRevenue);
+        model.addAttribute("rentedCount", rentedCount);
+        model.addAttribute("rentalRevenue", rentalRevenue);
+        model.addAttribute("soldRevenue", soldRevenue);
+        return "economy";
+}
 
 }
 

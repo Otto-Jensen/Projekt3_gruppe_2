@@ -104,4 +104,18 @@ public class damageReportRepo {
         return -1;
     }
 
+    public void updateTotalPrice(int reportId, int totalPrice){
+        String sql="UPDATE damageReport SET priceTotal=?, WHERE id=?";
+
+        try(Connection connection=dataSource.getConnection();
+        PreparedStatement statement=connection.prepareStatement(sql)){
+            statement.setInt(1,totalPrice);
+            statement.setInt(2, reportId);
+            statement.executeUpdate();
+
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+    }
+
 }
