@@ -98,6 +98,25 @@ public class pageController {
     public String updateStatus(@PathVariable int id, @RequestParam String status){
         Car car = carRepo.getCarbyId(id);
         car.setStatus(Status.valueOf(status));
+
+        if(Status.valueOf(status)==Status.AVAILABLE){
+            if(car.getRentalAgreementId()!=null){
+                int rentalId = car.getRentalAgreementId();
+                rentalAgreement rental = rentalRepo.getRentalbyId(rentalId);
+
+                if(rental.getCostumerId()!=null){
+                    costumerRepo.deleteCostumer(rental.getCostumerId());
+                }
+                rentalRepo.deleteRental(rentalId);
+                car.setRentalAgreementId(null);
+            }
+            if(car.getDamageReportId()!=null){
+                damageRepo.deleteDamagesByReportId(car.getDamageReportId());
+                damageReportRepo.deleteDamageReport(car.getDamageReportId());
+                car.setDamageReportId(null);
+            }
+        }
+
         carRepo.editCar(car);
         return"redirect:/car/"+id;
     }
@@ -246,26 +265,63 @@ public class pageController {
         int totalRevenue = 0;
         int rentalRevenue = 0;
         int soldRevenue = 0;
-        int rentedCount = 0;
+        int rentalCount = 0;
+        int soldCount = 0;
     Map<String, Integer> monthlyRevenue = new LinkedHashMap<>();
+    Map<String, Integer> monthlyCounts = new LinkedHashMap<>();
 
-        for(Car car : carRepo.getAllCars()){
-            if(car.getStatus()==Status.RENTED && car.getRentalAgreementId()!=null){
-                rentalAgreement rental = rentalRepo.getRentalbyId(car.getRentalAgreementId());
-                rentalRevenue+=rental.getPrice();
-                rentedCount++;
+    for(int i=1;i<=12;i++){
+        String month = String.format("%02d", i);
+        monthlyRevenue.put(month,0);
+        monthlyCounts.put(month,0);
+    }
 
-                String month = ((java.sql.Date) rental.getStartDato()).toLocalDate().format(DateTimeFormatter.ofPattern("yyyy-MM"));
+        for(rentalAgreement rental : rentalRepo.getAllRentals()){
+            rentalRevenue += rental.getPrice();
+            rentalCount++;
 
-                monthlyRevenue.put(month, monthlyRevenue.getOrDefault(month,0) + rental.getPrice());
+            String month = ((java.sql.Date) rental.getStartDato()).toLocalDate().format(DateTimeFormatter.ofPattern("MM"));
+
+            monthlyRevenue.put(month, monthlyRevenue.get(month) + rental.getPrice());
+            monthlyCounts.put(month, monthlyCounts.get(month) +1);
             }
-        }
 
+            for(Car car : carRepo.getAllCars())
+                if(car.getStatus()==Status.SOLD){
+                    if(car.getSalePrice()!=null){
+                        soldCount++;
+                        soldRevenue+=car.getSalePrice();
+                    }
+                }
         model.addAttribute("totalRevenue", totalRevenue);
-        model.addAttribute("rentedCount", rentedCount);
+        model.addAttribute("rentedCount", rentalCount);
         model.addAttribute("rentalRevenue", rentalRevenue);
         model.addAttribute("soldRevenue", soldRevenue);
+        model.addAttribute("monthlyRevenue", monthlyRevenue);
+        model.addAttribute("monthlyCounts", monthlyCounts);
         return "economy";
+}
+
+@GetMapping("/soldCarsDash")
+    public String soldCars(Model model) {
+    ArrayList<Car> soldCars = new ArrayList<>();
+
+    for (Car car : carRepo.getAllCars()) {
+        if (car.getStatus() == Status.SOLD) {
+            soldCars.add(car);
+        }
+    }
+    model.addAttribute("carList", soldCars);
+    return "soldCarsDash";
+}
+
+@PostMapping("/soldCarsDash/price/{id}")
+    public String saveSalePrice(@PathVariable int id, @RequestParam int salePrice){
+        Car car = carRepo.getCarbyId(id);
+        car.setSalePrice(salePrice);
+        carRepo.editCar(car);
+
+        return "redirect:/soldCarsDash";
 }
 
 }

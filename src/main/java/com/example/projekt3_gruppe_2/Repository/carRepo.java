@@ -35,6 +35,7 @@ public class carRepo {
 
                 String statusString=resultSet.getString("car_status");
                 car.setStatus(Status.valueOf(statusString));
+                car.setSalePrice(resultSet.getObject("salePrice", Integer.class));
                 car.setRentalAgreementId(resultSet.getObject("rentalAgreement_id", Integer.class));
                 car.setDamageReportId(resultSet.getObject("damageReport_id", Integer.class));
 
@@ -66,6 +67,7 @@ public class carRepo {
 
                     String statusString=resultSet.getString("car_status");
                     car.setStatus(Status.valueOf(statusString));
+                    car.setSalePrice(resultSet.getObject("salePrice", Integer.class));
                     car.setRentalAgreementId(resultSet.getObject("rentalAgreement_id", Integer.class));
                     car.setDamageReportId(resultSet.getObject("damageReport_id", Integer.class));
                 }
@@ -112,7 +114,7 @@ public class carRepo {
     }
 
     public void editCar(Car car){
-        String sql="UPDATE car SET car_status=?, rentalAgreement_id=?, damageReport_id=? WHERE id=?";
+        String sql="UPDATE car SET car_status=?, rentalAgreement_id=?, damageReport_id=?, salePrice =? WHERE id=?";
 
         try(Connection connection=dataSource.getConnection();
             PreparedStatement statement=connection.prepareStatement(sql)){
@@ -120,7 +122,8 @@ public class carRepo {
             statement.setString(1,car.getStatus().toString());
             statement.setObject(2,car.getRentalAgreementId());
             statement.setObject(3,car.getDamageReportId());
-            statement.setInt(4,car.getId());
+            statement.setObject(4,car.getSalePrice());
+            statement.setInt(5,car.getId());
 
             statement.executeUpdate();
 

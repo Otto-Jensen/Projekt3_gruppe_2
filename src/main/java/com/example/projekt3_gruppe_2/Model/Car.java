@@ -10,8 +10,9 @@ public class Car {
     Status status;
     Integer rentalAgreementId;
     Integer damageReportId;
+    Integer salePrice;
 
-public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status, Integer rentalAgreementId, Integer damageReportId){
+public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status,Integer salePrice, Integer rentalAgreementId, Integer damageReportId){
     this.id=id;
     this.cartNumber=cartNumber;
     this.vin=vin;
@@ -19,12 +20,14 @@ public Car(int id, String cartNumber, String vin, String brand, String model, St
     this.model=model;
     this.color=color;
     this.status=status;
+    this.salePrice=salePrice;
     this.rentalAgreementId=rentalAgreementId;
     this.damageReportId=damageReportId;
+
 }
 
-public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status){
-    this(id,cartNumber,vin,brand,model,color,status,null,null);
+public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status, Integer salePrice){
+    this(id,cartNumber,vin,brand,model,color,status,salePrice,null,null);
 }
 
 public Car(){}
@@ -99,6 +102,14 @@ public Car(){}
 
     public void setDamageReportId(Integer damageReportId) {
         this.damageReportId = damageReportId;
+    }
+
+    public Integer getSalePrice() {
+        return salePrice;
+    }
+
+    public void setSalePrice(Integer salePrice) {
+        this.salePrice = salePrice;
     }
 }
 
