@@ -1,18 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Søg bil</title>
 
     <style>
-
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background-color: lightgray;
         }
-
-        /* TOPBAR */
 
         .topbar {
             background-color: #240000;
@@ -44,10 +41,6 @@
             box-shadow: 2px 2px 10px gray;
         }
 
-        .search-box h2 {
-            margin-bottom: 20px;
-        }
-
         .search-box input {
             width: 70%;
             padding: 10px;
@@ -71,55 +64,49 @@
             border-radius: 10px;
         }
 
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
     </style>
-
 </head>
+
 <body>
 
 <div class="topbar">
-
-    <button>Ledige biler</button>
-    <button>Ikke ledige biler</button>
+    <a th:href="@{/}"><button>Ledige biler</button></a>
+    <a th:href="@{/unavailableCarsDash}"><button>Ikke ledige biler</button></a>
     <button>Forhåndssalg af biler</button>
     <button>Økonomi</button>
-
 </div>
 
 <div class="search-area">
-
     <div class="search-box">
 
         <h2>Søg bil via stelnummer</h2>
 
-        <form action="/searchCar" method="get">
-
-            <input type="text"
-                   name="vin"
-                   placeholder="Indtast stelnummer">
-
+        <form th:action="@{/searchCar}" method="get">
+            <input type="text" name="vin" placeholder="Indtast stelnummer" required>
             <button type="submit">Søg</button>
-
         </form>
 
-        <div class="car-info" th:if="${carFound}">
-
+        <div class="car-info" th:if="${car != null}">
             <h3>Bil information</h3>
 
-            <p><b>Brand:</b> Volvo</p>
-            <p><b>Model:</b> XC40</p>
-            <p><b>Stelnummer:</b> ABC123456</p>
-            <p><b>Status:</b> Ledig</p>
+            <p><b>Brand:</b> <span th:text="${car.brand}"></span></p>
+            <p><b>Model:</b> <span th:text="${car.model}"></span></p>
+            <p><b>Farve:</b> <span th:text="${car.color}"></span></p>
+            <p><b>Stelnummer:</b> <span th:text="${car.vin}"></span></p>
+            <p><b>Status:</b> <span th:text="${car.status}"></span></p>
 
+            <a th:href="@{/car/{id}(id=${car.id})}">
+                <button type="button">Se bil</button>
+            </a>
         </div>
 
-        <div class="car-info" th:if="${notFound}">
-
-            <h3>Ingen bil fundet</h3>
-
-        </div>
+        <p class="error" th:if="${error != null}" th:text="${error}"></p>
 
     </div>
-
 </div>
 
 </body>
