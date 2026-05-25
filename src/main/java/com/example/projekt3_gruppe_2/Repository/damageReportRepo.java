@@ -40,8 +40,8 @@ public class damageReportRepo {
     }
 
     public damageReport getDamageReportbyId(int id){
-        damageReport dmgReport = new damageReport();
-        String sql ="SELECT * FROM damageReport WHERE  id=?";
+        damageReport dmgReport = null;
+        String sql ="SELECT * FROM damageReport WHERE id=?";
 
         try(Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)){
@@ -49,6 +49,7 @@ public class damageReportRepo {
 
             try(ResultSet resultSet=statement.executeQuery()){
                 if(resultSet.next()){
+                    dmgReport=new damageReport();
                     dmgReport.setId(resultSet.getInt("id"));
                     dmgReport.setDate(resultSet.getDate("inspection_date"));
                     dmgReport.setTotalPrice(resultSet.getInt("priceTotal"));
@@ -105,7 +106,7 @@ public class damageReportRepo {
     }
 
     public void updateTotalPrice(int reportId, int totalPrice){
-        String sql="UPDATE damageReport SET priceTotal=?, WHERE id=?";
+        String sql="UPDATE damageReport SET priceTotal=? WHERE id=?";
 
         try(Connection connection=dataSource.getConnection();
         PreparedStatement statement=connection.prepareStatement(sql)){
