@@ -1,0 +1,54 @@
+Link til deployment af azure:
+https://app-projekt3-gruppe2.azurewebsites.net/?fbclid=IwY2xjawSDA1xleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAEwAAEeP7liPAzHAYd7mLp09g82ttWWlUzuYwm1bs0Ugn5FNjvO4nkA3eo3hR_W-LU_aem_csRpcCAp0oWTdiudScBjyw
+
+Software mæssige forudsætninger:
+Man skal have installeret intellij ultimate edition version 21.
+Man skal have installet mySQL workbench
+Man skal selvfølgeligt også have en komputer med internet forbindelse.
+
+Installation af af java ultimate edition:
+Man kan besøge denne webpage: https://www.jetbrains.com/idea/download/?section=windows
+Man skal derefter trykke på download og følge de kommende download instruktioner.
+
+Man skal derefter downloade git på ens komputer. Det kan man gøre herinde:
+https://git-scm.com/install/
+
+For at connecte git med intellij, skal man gøre følgene:
+1. åbn intellij
+2. Gå til file - Settings
+3. Vælg Version Control - Git
+4. Under Path to Git executable
+    - På windows burde det stå herunder: C:/Program Files/Git/bin/git.exe
+5. Klik test,og se om forbindelsen virker.
+
+For at klone projekt skal man gøre følgene:
+1. På startskærmen af intellij skal man vælge: new project - from version control
+2. Indsæt repository url, som er: https://github.com/Otto-Jensen/Projekt3_Gruppe_2.git
+3. Klik på clone.
+
+
+For at downloade sql, skal man downloade 3 programmer i denne order og bare følge intallations guiden:
+1. https://dev.mysql.com/downloads/mysql/
+2. https://www.mysql.com/products/workbench/
+3. https://dev.mysql.com/downloads/file/?id=547777
+
+Nu hvor man har downloaded det essentielle skal man gøre disse ting for at kunne kører programmet lokalt.
+1. Åbne mySql og opsætte det til ens præferancer.
+2. Under Home trykke på "+" under mySQL connections.
+3. Give konnektionen et navn, og lade de andre opsætningsinstillinger være default.
+4. Tryk test connection og ok.
+5. Trykke på den nyeligt oprettet forbindelse og indtaste kodeord.
+6. Indsæt databasescript. Der står inde i det klonet projekt under navnet "DatabaseScript.sql"
+
+7. inde på intellij tryk på database ude i siden.
+8. Tryk på "+" og vælg datasource.
+9. Vælg mySql.
+10. Indtast username og adgangskoden for databasen.
+11. Tryk på drop down menu og vægt relevant sql database.
+12.Kopier URL.
+
+13. Oppe i toppen af intellij, tryk på application.properties og tryk edit configuration.
+14. Tryk på knappen der hedder "Environmental Variables".
+15. Tryk på "+" under den første som "USER", tryk "+" igen definer den anden som "PASS", definer den sidste som "URL" og indsæt det kopierede url.
+16. Test connection.
+17. Nu kan programmet køres ved at trykke på kør ud fra application.properties.
