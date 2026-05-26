@@ -36,7 +36,7 @@ public class pageController {
     @Autowired
     damageRepo damageRepo;
 
-
+//startsiden som faktisk bare er availableCarsDash
     @GetMapping("/")
     public String availableCars(Model model) {
         ArrayList<Car> availCars = new ArrayList<>();
