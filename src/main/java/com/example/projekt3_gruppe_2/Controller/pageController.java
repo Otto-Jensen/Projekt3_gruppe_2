@@ -324,5 +324,23 @@ public class pageController {
         return "redirect:/soldCarsDash";
 }
 
+    @GetMapping("/searchCar")
+    public String searchCar(@RequestParam(required = false) String vin, Model model){
+
+        if(vin == null || vin.isEmpty()){
+            return "searchCar";
+        }
+
+        Car car = carRepo.getCarByVin(vin);
+
+        if(car == null){
+            model.addAttribute("error", "Ingen bil fundet med dette stelnummer");
+        } else {
+            model.addAttribute("car", car);
+        }
+
+        return "searchCar";
+    }
+
 }
 

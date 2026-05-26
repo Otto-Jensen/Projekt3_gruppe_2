@@ -79,10 +79,7 @@
 <div class="container">
 
 
-    <div th:switch="${car.brand}">
-
-        <img th:case="*"        src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000&auto=format&fit=crop">
-    </div>
+    <img th:src="${car.imageUrl}" alt="Bil">
 
     <h1 th:text="${car.brand} + ' ' + ${car.model}"></h1>
 

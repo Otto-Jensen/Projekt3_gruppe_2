@@ -29,13 +29,15 @@ public class carController {
                            @RequestParam String vin,
                            @RequestParam String brand,
                            @RequestParam String model,
-                           @RequestParam String color){
+                           @RequestParam String color,
+                           @RequestParam String imageUrl ){
         Car car = new Car();
         car.setCartNumber(cartNumber);
         car.setVin(vin);
         car.setBrand(brand);
         car.setModel(model);
         car.setColor(color);
+        car.setImageUrl(imageUrl);
         car.setStatus(Status.AVAILABLE);
         carRepo.saveCar(car);
 
