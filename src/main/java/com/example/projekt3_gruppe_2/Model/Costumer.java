@@ -1,10 +1,10 @@
 package com.example.projekt3_gruppe_2.Model;
 
 public class Costumer {
-    int id;
-    String name;
-    int phoneNumber;
-    String email;
+    private int id;
+    private String name;
+    private int phoneNumber;
+    private String email;
 
     public Costumer(int id, String name, int phoneNumber, String email){
         this.id=id;

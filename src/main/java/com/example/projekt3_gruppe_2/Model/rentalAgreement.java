@@ -3,12 +3,12 @@ package com.example.projekt3_gruppe_2.Model;
 import java.util.Date;
 
 public class rentalAgreement {
-    int id;
-    Date startDato;
-    Date endDate;
-    int price;
-    Location location;
-    Integer costumerId;
+    private int id;
+    private Date startDato;
+    private Date endDate;
+    private int price;
+    private Location location;
+    private Integer costumerId;
 
 
 

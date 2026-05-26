@@ -5,10 +5,10 @@ import java.util.Date;
 import java.util.List;
 
 public class damageReport {
-    int id;
-    Date date;
-    List<Damage> Damages = new ArrayList<>();
-    int totalPrice;
+    private int id;
+    private Date date;
+    private List<Damage> Damages = new ArrayList<>();
+    private int totalPrice;
 
     public damageReport(int id, Date date, int totalPrice){
         this.id=id;

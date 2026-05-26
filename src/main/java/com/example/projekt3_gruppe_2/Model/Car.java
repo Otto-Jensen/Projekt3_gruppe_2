@@ -1,16 +1,16 @@
 package com.example.projekt3_gruppe_2.Model;
 
 public class Car {
-    int id;
-    String cartNumber;
-    String vin;
-    String brand;
-    String model;
-    String color;
-    Status status;
-    Integer rentalAgreementId;
-    Integer damageReportId;
-    Integer salePrice;
+  private int id;
+  private String cartNumber;
+  private String vin;
+  private String brand;
+  private String model;
+  private String color;
+  private Status status;
+  private Integer rentalAgreementId;
+  private Integer damageReportId;
+  private Integer salePrice;
 
 public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status,Integer salePrice, Integer rentalAgreementId, Integer damageReportId){
     this.id=id;
@@ -26,11 +26,10 @@ public Car(int id, String cartNumber, String vin, String brand, String model, St
 
 }
 
-public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status, Integer salePrice){
-    this(id,cartNumber,vin,brand,model,color,status,salePrice,null,null);
+public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status) {
+    this(id, cartNumber, vin, brand, model, color, status, null, null, null);
 }
-
-public Car(){}
+    public Car(){}
 
     public int getId(){
     return id;
