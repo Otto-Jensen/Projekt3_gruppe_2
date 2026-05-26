@@ -1,42 +1,44 @@
 package com.example.projekt3_gruppe_2.Model;
 
 public class Car {
-  private int id;
-  private String cartNumber;
-  private String vin;
-  private String brand;
-  private String model;
-  private String color;
-  private Status status;
-  private Integer rentalAgreementId;
-  private Integer damageReportId;
-  private Integer salePrice;
+    int id;
+    String cartNumber;
+    String vin;
+    String brand;
+    String model;
+    String color;
+    String imageUrl;
+    Status status;
+    Integer rentalAgreementId;
+    Integer damageReportId;
+    Integer salePrice;
 
-public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status,Integer salePrice, Integer rentalAgreementId, Integer damageReportId){
-    this.id=id;
-    this.cartNumber=cartNumber;
-    this.vin=vin;
-    this.brand=brand;
-    this.model=model;
-    this.color=color;
-    this.status=status;
-    this.salePrice=salePrice;
-    this.rentalAgreementId=rentalAgreementId;
-    this.damageReportId=damageReportId;
+    public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status,Integer salePrice, Integer rentalAgreementId, Integer damageReportId){
+        this.id=id;
+        this.cartNumber=cartNumber;
+        this.vin=vin;
+        this.brand=brand;
+        this.model=model;
+        this.color=color;
+        this.status=status;
+        this.salePrice=salePrice;
+        this.rentalAgreementId=rentalAgreementId;
+        this.damageReportId=damageReportId;
 
-}
+    }
 
-public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status) {
-    this(id, cartNumber, vin, brand, model, color, status, null, null, null);
-}
+    public Car(int id, String cartNumber, String vin, String brand, String model, String color, Status status, Integer salePrice){
+        this(id,cartNumber,vin,brand,model,color,status,salePrice,null,null);
+    }
+
     public Car(){}
 
     public int getId(){
-    return id;
+        return id;
     }
 
     public void setId(int id){
-    this.id=id;
+        this.id=id;
     }
 
     public String getCartNumber() {
@@ -110,6 +112,11 @@ public Car(int id, String cartNumber, String vin, String brand, String model, St
     public void setSalePrice(Integer salePrice) {
         this.salePrice = salePrice;
     }
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 }
-
-

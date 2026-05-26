@@ -87,9 +87,9 @@
     <a th:href="@{/economy}"><button>Økonomi</button></a>
 
     <div class="search">
-            <form th:action="@{/searchCar}" method="get">
-                <input type="text" name="vin" placeholder="Søg bil via stelnummer">
-            </form>
+        <form th:action="@{/searchCar}" method="get">
+            <input type="text" name="vin" placeholder="Søg bil via stelnummer">
+        </form>
     </div>
 
 </div>
@@ -100,7 +100,7 @@
 
     <div class="car-card" th:each="car : ${rentedCarList}">
 
-        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000&auto=format&fit=crop" alt="Bil">
+        <img th:src="${car.imageUrl}" alt="Bil">
 
         <p th:text="'Brand: ' + ${car.brand}">Brand</p>
         <p th:text="'Model: ' + ${car.model}">Model</p>
@@ -119,7 +119,7 @@
 
     <div class="car-card" th:each="car : ${repairCarList}">
 
-        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000&auto=format&fit=crop" alt="Bil">
+        <img th:src="${car.imageUrl}" alt="Bil">
 
         <p th:text="'Brand: ' + ${car.brand}">Brand</p>
         <p th:text="'Model: ' + ${car.model}">Model</p>
