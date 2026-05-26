@@ -11,7 +11,7 @@ import java.sql.*;
 import java.util.ArrayList;
 
 @Repository
-public class damageReportRepo {
+public class damageReportRepo extends baseRepo{
 
     @Autowired
     DataSource dataSource;
@@ -88,21 +88,6 @@ public class damageReportRepo {
         }catch(SQLException e){
             e.printStackTrace();
         }
-    }
-
-    public int getLastInstertedId(){
-        String sql="SELECT LAST_INSERT_ID()";
-        try(Connection connection=dataSource.getConnection();
-            PreparedStatement statement=connection.prepareStatement(sql);
-            ResultSet resultSet = statement.executeQuery()){
-
-            if(resultSet.next()){
-                return resultSet.getInt(1);
-            }
-        }catch (SQLException e){
-            e.printStackTrace();
-        }
-        return -1;
     }
 
     public void updateTotalPrice(int reportId, int totalPrice){

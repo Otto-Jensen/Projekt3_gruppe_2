@@ -1,10 +1,10 @@
 package com.example.projekt3_gruppe_2.Model;
 
 public class Damage {
-    int id;
-    String description;
-    int price;
-    Integer damageReportId;
+    private int id;
+    private String description;
+    private int price;
+    private Integer damageReportId;
 
     public Damage(int id, String description, int price, Integer damageReportId){
         this.id=id;
