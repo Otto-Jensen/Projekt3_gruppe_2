@@ -32,6 +32,7 @@ public class carRepo {
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
                 car.setColor(resultSet.getString("color"));
+                car.setImageUrl(resultSet.getString("imageUrl"));
 
                 String statusString=resultSet.getString("car_status");
                 car.setStatus(Status.valueOf(statusString));
@@ -64,6 +65,7 @@ public class carRepo {
                     car.setBrand(resultSet.getString("brand"));
                     car.setModel(resultSet.getString("model"));
                     car.setColor(resultSet.getString("color"));
+                    car.setImageUrl(resultSet.getString("imageUrl"));
 
                     String statusString=resultSet.getString("car_status");
                     car.setStatus(Status.valueOf(statusString));
@@ -93,8 +95,7 @@ public class carRepo {
     }
 
     public void saveCar (Car car){
-        String sql="INSERT INTO car(cartNumber, vin, brand, model, color, car_status,rentalAgreement_id,damageReport_id) VALUES (?,?,?,?,?,?,?,?)";
-
+        String sql="INSERT INTO car(cartNumber, vin, brand, model, color, imageUrl, car_status,rentalAgreement_id,damageReport_id) VALUES (?,?,?,?,?,?,?,?,?)";
         try (Connection connection=dataSource.getConnection();
         PreparedStatement statement=connection.prepareStatement(sql)){
             statement.setString(1,car.getCartNumber());
@@ -102,9 +103,10 @@ public class carRepo {
             statement.setString(3,car.getBrand());
             statement.setString(4,car.getModel());
             statement.setString(5,car.getColor());
-            statement.setString(6,car.getStatus().toString());
-            statement.setNull(7, Types.INTEGER);
+            statement.setString(6,car.getImageUrl());
+            statement.setString(7,car.getStatus().toString());
             statement.setNull(8, Types.INTEGER);
+            statement.setNull(9, Types.INTEGER);
 
             statement.executeUpdate();
 
@@ -167,6 +169,7 @@ public class carRepo {
                     car.setBrand(resultSet.getString("brand"));
                     car.setModel(resultSet.getString("model"));
                     car.setColor(resultSet.getString("color"));
+                    car.setImageUrl(resultSet.getString("imageUrl"));
 
                     String statusString = resultSet.getString("car_status");
                     car.setStatus(Status.valueOf(statusString));

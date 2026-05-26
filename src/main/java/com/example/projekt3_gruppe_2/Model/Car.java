@@ -7,6 +7,7 @@ public class Car {
     String brand;
     String model;
     String color;
+    String imageUrl;
     Status status;
     Integer rentalAgreementId;
     Integer damageReportId;
@@ -110,6 +111,13 @@ public Car(){}
 
     public void setSalePrice(Integer salePrice) {
         this.salePrice = salePrice;
+    }
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }
 
