@@ -58,15 +58,16 @@ CREATE TABLE car(
                     model VARCHAR (200) NOT NULL,
                     color VARCHAR (100) NOT NULL,
                     car_status  VARCHAR(20),
+                    salePrice INT,
                     rentalAgreement_id INT,
                     FOREIGN KEY (rentalAgreement_id) references rentalAgreement(id),
                     damageReport_id INT,
                     FOREIGN KEY (damageReport_id) references damageReport(id)
 );
 
-INSERT INTO car (id, cartNumber, vin, brand, model, color, car_status, rentalAgreement_id, damageReport_id)
-VALUES (1, 'CD67890', 'VIN0987654321', 'Ford', 'Focus', 'Blue', 'AVAILABLE', NULL, NULL),
-       (2, 'AB12345', 'VIN1234567890', 'Toyota', 'Yaris', 'Red', 'AVAILABLE', NULL, NULL);
+INSERT INTO car (id, cartNumber, vin, brand, model, color, car_status, salePrice, rentalAgreement_id, damageReport_id)
+VALUES (1, 'CD67890', 'VIN0987654321', 'Ford', 'Focus', 'Blue', 'AVAILABLE', NULL,NULL, NULL),
+       (2, 'AB12345', 'VIN1234567890', 'Toyota', 'Yaris', 'Red', 'AVAILABLE', NULL, NULL, NULL);
 
 UPDATE car SET rentalAgreement_id = 1, car_status = 'RENTED' WHERE id = 1;
 UPDATE car SET rentalAgreement_id = 2, damageReport_id = 1, car_status = 'RENTED' WHERE id = 2;

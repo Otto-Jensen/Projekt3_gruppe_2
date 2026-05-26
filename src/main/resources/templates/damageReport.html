@@ -3,16 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Skaderapport</title>
-
     <style>
-        body{
-            font-family: Arial;
-            background-color: lightgray;
-            margin: 0;
-        }
+        body { font-family: Arial; background-color: lightgray; margin: 0; }
 
-        .container{
-            width: 500px;
+        .container {
+            width: 600px;
             margin: 50px auto;
             background-color: white;
             padding: 30px;
@@ -20,48 +15,79 @@
             box-shadow: 2px 2px 10px gray;
         }
 
-        input, textarea{
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        thead th { text-align: left; padding: 8px; border-bottom: 2px solid #ccc; }
+        tbody td { padding: 8px; border-bottom: 1px solid #eee; }
+        tfoot td { padding: 10px 8px; font-weight: bold; border-top: 2px solid #ccc; }
+
+        input[type="text"], input[type="number"], input[type="date"] {
             width: 100%;
-            padding: 10px;
-            margin-top: 10px;
-            margin-bottom: 20px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
             box-sizing: border-box;
         }
 
-        textarea{
-            height: 120px;
-            resize: none;
-        }
-
-        button{
-            padding: 10px 20px;
-            background-color: darkorange;
-            color: white;
+        .btn {
+            padding: 8px 16px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
+            color: white;
+            margin-right: 8px;
+            margin-top: 12px;
         }
+        .btn-orange { background-color: darkorange; }
+        .btn-gray   { background-color: gray; }
     </style>
 </head>
-
 <body>
 
 <div class="container">
 
-    <h1>Tilføj skaderapport</h1>
+    <h2>Skaderapport — <span th:text="${car.brand} + ' ' + ${car.model}"></span></h2>
 
-    <h3 th:text="${car.brand} + ' ' + ${car.model}"></h3>
+    <form th:action="@{/damageReport/{id}/addDamage(id=${car.id})}" method="post">
+        <input type="hidden" name="inspectionDate" th:value="${inspectionDate}">
+        <input type="hidden" name="reportId" th:value="${reportId}">
+        <div th:each="damage : ${damage}">
+            <input type="hidden" th:name="descriptions" th:value="${damage.description}">
+            <input type="hidden" th:name="prices"       th:value="${damage.price}">
+        </div>
+        <button type="submit" class="btn btn-gray">+ Tilføj række</button>
+    </form>
 
-    <form th:action="@{/damageReport/{id}(id=${car.id})}" method="post">
+    <form th:action="@{/damageReport/{id}/save(id=${car.id})}" method="post">
+        <input type="hidden" name="reportId" th:value="${reportId}">
 
-        <label>Skadebeskrivelse</label>
-        <textarea name="description" required></textarea>
+        <label>Dato</label><br>
+        <input type="date" name="inspectionDate" th:value="${inspectionDate}" required style="margin-bottom: 15px;">
 
-        <label>Pris</label>
-        <input type="number" name="price" required>
+        <table>
+            <thead>
+            <tr>
+                <th>Beskrivelse</th>
+                <th style="width: 130px;">Pris (kr.)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="damage : ${damage}">
+                <td><input type="text"   th:name="descriptions" th:value="${damage.description}" placeholder="Beskriv skaden"></td>
+                <td><input type="number" th:name="prices"       th:value="${damage.price}"        min="0" placeholder="0"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td>Total</td>
+                <td th:text="${total} + ' kr.'"></td>
+            </tr>
+            </tfoot>
+        </table>
 
-        <button type="submit">Gem skaderapport</button>
-
+        <button type="submit" class="btn btn-orange">Gem</button>
+        <a th:href="@{/car/{id}(id=${car.id})}">
+            <button type="button" class="btn btn-gray">Annuller</button>
+        </a>
     </form>
 
 </div>

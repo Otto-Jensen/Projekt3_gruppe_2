@@ -62,4 +62,55 @@ public class damageRepo {
 
         return damageList;
     }
+
+    public ArrayList<Damage> getDamagesByReportId(int reportId){
+        ArrayList<Damage> damageList = new ArrayList<>();
+        String sql="SELECT * FROM damage WHERE damageReport_id=?";
+
+        try(Connection connection=dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+            statement.setInt(1, reportId);
+
+            try(ResultSet resultSet=statement.executeQuery()){
+                while(resultSet.next()){
+                    Damage damage = new Damage(resultSet.getInt("id"),
+                            resultSet.getString("damageDescription"),
+                            resultSet.getInt("price"),
+                            resultSet.getObject("damageReport_id", Integer.class));
+                    damageList.add(damage);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return damageList;
+    }
+
+
+    public void updateDamage(Damage damage){
+        String sql="SELECT damage SET damageDescription=?, price=?, WHERE id=?";
+
+        try(Connection connection=dataSource.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql)){
+            statement.setString(1,damage.getDescription());
+            statement.setInt(2, damage.getPrice());
+            statement.setInt(3, damage.getId());
+            statement.executeUpdate();
+
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+    }
+
+    public void deleteDamagesByReportId(int reportId){
+        String sql="DELETE FROM damage WHERE damageReport_id=?";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, reportId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

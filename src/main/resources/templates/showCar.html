@@ -102,7 +102,7 @@
                 <option value="AVAILABLE" th:selected="${car.status.name()=='AVAILABLE'}">Ledig</option>
                 <option value="RENTED" th:selected="${car.status.name()=='RENTED'}">Udlejet</option>
                 <option value="UNDER_REPAIR" th:selected="${car.status.name()=='UNDER_REPAIR'}">Under reparation</option>
-                <option value="SOLD" th:selected="${car.status.name()=='SOLD'}">Solgt</option>
+                <option value="SOLD" th:selected="${car.status.name()=='SOLD'}">Sælges</option>
             </select>
             <button type="submit" class="btn btn-blue">Gem status</button>
         </form>
@@ -142,6 +142,10 @@
 
         <a th:if="${damageReport == null}" th:href="@{/damageReport/{id}(id=${car.id})}">
             <button class="btn btn-orange">Tilføj skaderapport</button>
+        </a>
+
+        <a th:if="${damageReport != null}" th:href="@{/damageReport/{id}(id=${car.id})}">
+            <button class="btn btn-orange">Vis skaderapport</button>
         </a>
 
         <a  th:if="${rental == null}" th:href="@{/}">
