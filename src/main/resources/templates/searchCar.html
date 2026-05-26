@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Søg bil</title>
@@ -101,22 +101,19 @@
 
         </form>
 
-        <div class="car-info" th:if="${carFound}">
+        <div class="car-info" th:if="${car != null}">
 
             <h3>Bil information</h3>
 
-            <p><b>Brand:</b> Volvo</p>
-            <p><b>Model:</b> XC40</p>
-            <p><b>Stelnummer:</b> ABC123456</p>
-            <p><b>Status:</b> Ledig</p>
+            <p><b>Brand:</b> <span th:text="${car.brand}"></span></p>
+            <p><b>Model:</b> <span th:text="${car.model}"></span></p>
+            <p><b>Farve:</b> <span th:text="${car.color}"></span></p>
+            <p><b>Stelnummer:</b> <span th:text="${car.vin}"></span></p>
+            <p><b>Status:</b> <span th:text="${car.status}"></span></p>
 
         </div>
 
-        <div class="car-info" th:if="${notFound}">
-
-            <h3>Ingen bil fundet</h3>
-
-        </div>
+        <p style="color:red;" th:if="${error != null}" th:text="${error}"></p>
 
     </div>
 

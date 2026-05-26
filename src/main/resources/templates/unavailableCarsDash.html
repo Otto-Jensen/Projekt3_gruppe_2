@@ -87,7 +87,9 @@
     <a th:href="@{/economy}"><button>Økonomi</button></a>
 
     <div class="search">
-        <input type="text" placeholder="Søg bil">
+        <form th:action="@{/searchCar}" method="get">
+            <input type="text" name="vin" placeholder="Søg bil via stelnummer">
+        </form>
     </div>
 
 </div>

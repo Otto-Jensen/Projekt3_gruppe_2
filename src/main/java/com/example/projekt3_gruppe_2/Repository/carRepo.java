@@ -147,4 +147,41 @@ public class carRepo {
         return -1;
     }
 
+    public Car getCarByVin(String vin){
+        Car car = null;
+
+        String sql = "SELECT * FROM car WHERE vin = ?";
+
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)){
+
+            statement.setString(1, vin);
+
+            try(ResultSet resultSet = statement.executeQuery()){
+                if(resultSet.next()){
+                    car = new Car();
+
+                    car.setId(resultSet.getInt("id"));
+                    car.setCartNumber(resultSet.getString("cartNumber"));
+                    car.setVin(resultSet.getString("vin"));
+                    car.setBrand(resultSet.getString("brand"));
+                    car.setModel(resultSet.getString("model"));
+                    car.setColor(resultSet.getString("color"));
+
+                    String statusString = resultSet.getString("car_status");
+                    car.setStatus(Status.valueOf(statusString));
+
+                    car.setSalePrice(resultSet.getObject("salePrice", Integer.class));
+                    car.setRentalAgreementId(resultSet.getObject("rentalAgreement_id", Integer.class));
+                    car.setDamageReportId(resultSet.getObject("damageReport_id", Integer.class));
+                }
+            }
+
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+
+        return car;
+    }
+
 }
