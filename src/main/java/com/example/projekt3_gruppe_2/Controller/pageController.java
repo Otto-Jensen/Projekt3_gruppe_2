@@ -93,7 +93,7 @@ public class pageController {
 
         return "showCar";
     }
-
+//Opdater bilstatus metode
     @PostMapping("/car/status/{id}")
     public String updateStatus(@PathVariable int id, @RequestParam String status){
         Car car = carRepo.getCarbyId(id);
